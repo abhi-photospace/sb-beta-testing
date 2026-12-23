@@ -604,6 +604,10 @@ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-a
 <p class="derr" id="fnm"></p>
 <div class="dac"><button class="b" id="expCancel">Cancel</button><button class="b p" id="expGo">Export PDF</button></div>
 </dialog>
+<dialog id="newDlg" aria-labelledby="newH">
+<h3 id="newH">Save this project first?</h3><p class="dsub">Save a copy of your current storyboard before starting a new one.</p>
+<div class="dac" style="flex-wrap:wrap"><button class="b" data-close>Cancel</button><button class="b" id="newSkip">Don’t save</button><button class="b p" id="newSave">Save project</button></div>
+</dialog>
 <dialog id="aboutDlg" class="xdlg" aria-labelledby="aboutH">
 <div class="xd-h"><h3 id="aboutH">About the Developer</h3><button class="b xd-x" data-close aria-label="Close">✕</button></div>
 <div class="xd-b ab">
@@ -1482,7 +1486,7 @@ if (C.contains('zmr') || C.contains('rtr')) commit();
 const dupShot = p => { const m = {}, cf = p.cf.map(c => { const id = uid(); m[c.id] = id; return {...c, id}; }); return {...copyShot(p), num: 0, cf, ord: p.ord && p.ord.map(k => m[k] || k)}; };
 const shotOf = el => { const c = el.closest('.cell'); return c ? {c, pi: +c.dataset.p, i: +c.dataset.i, p: s.pages[+c.dataset.p].panels[+c.dataset.i]} : null; };
 const COMMANDS = {
-new: () => openSetup(), open: () => $('#pf').click(), save: saveProject,
+new: () => newProject(), open: () => $('#pf').click(), save: saveProject,
 info: () => openInfo(false),
 app: downloadApp, about: () => openX('aboutDlg'), donate: () => openX('donateDlg'),
 csv: exportCSV, slpdf: exportShotListPDF,
@@ -2765,8 +2769,17 @@ async function saveProject() {
 const files = [{name: 'project.json', data: new TextEncoder().encode(JSON.stringify({app: 'sb', v: 3, state: s}))}];
 for (const iid of usedImageIds()) { const e = IMG.get(iid); if (e) files.push({name: `images/${iid}.jpg`, data: new Uint8Array(await e.blob.arrayBuffer())}); }
 try { await download(zip(files), fileBase() + '.storyboard.zip'); toast('Project saved. Use File › Open project to load it again.'); }
-catch (err) { if (err?.code !== 'declined') toast('Couldn’t save the project file.', true); }
+catch (err) { if (err?.code !== 'declined') toast('Couldn’t save the project file.', true); return false; }
+  return true;
 }
+// File > New project: offer to save first, unless there's nothing to lose
+function newProject() {
+  closeMenus(); for (const d of $$('dialog[open]')) d.close();
+  if (!s.pages.some(g => g.panels.some(hasContent))) return openSetup();   // no shots filled in yet
+  $('#newDlg').showModal(); $('#newSave').focus();
+}
+$('#newSkip').onclick = () => { $('#newDlg').close(); openSetup(); };
+$('#newSave').onclick = async () => { $('#newDlg').close(); if (await saveProject()) openSetup(); };
 $('#pf').onchange = async e => {
 const f = e.target.files[0]; e.target.value = ''; if (!f) return;
 try {
