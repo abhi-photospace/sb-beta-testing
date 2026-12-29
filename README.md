@@ -5,7 +5,7 @@
 Drag in your frames, sketch annotations or draw from scratch, add shot details and dialogue, present timed animatics, and export print-ready PDFs or on-set shot lists — no sign-ups, no subscriptions, works offline.
 
 **Live app:** https://abhi-photospace.github.io/Storyboard-Builder/  
-**Current version:** 2.6.4 (testing build)
+**Current version:** 2.6.5 (testing build)
 
 ---
 
