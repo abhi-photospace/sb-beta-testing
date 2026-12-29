@@ -77,6 +77,18 @@ Drag in your frames, sketch annotations or draw from scratch, add shot details a
 
 ---
 
+## Releasing a New Version
+
+Version numbers stay in sync automatically via [`.github/workflows/version.yml`](.github/workflows/version.yml). To cut a new version:
+
+- Publish a **GitHub Release** (e.g. `v2.7.3`), **or**
+- Push a git tag: `git tag v2.7.3 && git push --tags`, **or**
+- Run **Actions › Sync version on release / tag › Run workflow** manually.
+
+The workflow updates `APP_VER` in `index.html`, the cache key in `sw.js`, and the version line in `README.md`, then commits back to `main`.
+
+---
+
 ## About the Developer
 
 Built by **Abhi (Abhinandan R Bharadwaj)**, a film student at Srishti Manipal Institute of Art, Design and Technology in Bengaluru.
