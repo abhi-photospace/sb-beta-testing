@@ -146,6 +146,8 @@ linear-gradient(to bottom,transparent calc(33.333% - .5px),#fff9 0 calc(33.333% 
 .img.ov{background:#dff1f4;border-color:var(--acc)}
 .img img[style*="cover"]{cursor:grab}
 .emp{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.5);padding:calc(var(--u)*2)}
+.ib{position:absolute;z-index:3;font-size:calc(var(--u)*2.3);padding:.2em .65em;background:#fff;color:#16191d;border:1px solid #8f98a3;border-radius:4px;cursor:pointer;opacity:0;transition:border-color .15s,background-color .15s}
+.ib:hover{background:#edf5f7;border-color:var(--acc);color:#16191d}
 .emp .ib{position:static;opacity:1;white-space:nowrap}
 .emp.has-sk .ib{position:absolute;top:calc(var(--u)*1);right:calc(var(--u)*1);opacity:0}
 .img:hover .emp.has-sk .ib,.emp.has-sk .ib:focus-visible{opacity:1}
@@ -2694,10 +2696,11 @@ decoded.clear();   // free decoded bitmaps once a build has finished
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
 setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+const APP_VER = '2.6.4';
 async function downloadApp() {
 try {
 const r = await fetch(location.href.split('#')[0].split('?')[0], {cache: 'no-cache'}); if (!r.ok) throw 0;
-await download(new Blob([await r.blob()], {type: 'text/html'}), 'Abhinandans_Storyboard_Builder.html');
+await download(new Blob([await r.blob()], {type: 'text/html'}), `Abhinandans_Storyboard_Builder_v${APP_VER}.html`);
 toast('App downloaded. Open the file in any browser. It works offline.');
 } catch { toast('Couldn’t download the app. Check your connection and try again.', true); }
 }
